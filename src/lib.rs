@@ -103,13 +103,22 @@ fn index(input: &[u8]) -> Result<Index, String> {
             }
         }
     }
-    Ok(Index { packages, parents, witnesses })
+    Ok(Index {
+        packages,
+        parents,
+        witnesses,
+    })
 }
 
 pub fn compare(before: &[u8], after: &[u8]) -> Result<Vec<Change>, String> {
     let mut before = index(before).map_err(|e| format!("before snapshot: {e}"))?;
     let mut after = index(after).map_err(|e| format!("after snapshot: {e}"))?;
-    let names: BTreeSet<String> = before.witnesses.keys().chain(after.witnesses.keys()).cloned().collect();
+    let names: BTreeSet<String> = before
+        .witnesses
+        .keys()
+        .chain(after.witnesses.keys())
+        .cloned()
+        .collect();
     let mut changes = Vec::new();
     for name in names {
         let a = before.witnesses.remove(&name).unwrap_or_default();

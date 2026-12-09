@@ -4,6 +4,8 @@
 
 [Explore the dependency comparison](https://abelo9996.github.io/cargo-twins/) · [See the two manifests](examples/)
 
+[![The dependency comparison traces itoa 0.4.8 through serde_json alongside the direct itoa 1.0.15 dependency.](docs/preview.png)](https://abelo9996.github.io/cargo-twins/)
+
 Adding an older JSON serializer to the example brings in a second version of `itoa`. The report shows both routes.
 
 ```text

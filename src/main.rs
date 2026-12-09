@@ -1,6 +1,27 @@
-use std::{env, fs, process::ExitCode};
+use std::{env, fs, io::Write, path::Path, process::ExitCode};
 
 const USAGE: &str = "cargo twins BEFORE.json AFTER.json [--html REPORT.html] [--check]\ncargo twins --demo [--html REPORT.html] [--check]";
+// Replace the directory entry so writing a report cannot truncate a hard-linked input.
+fn write_report(path: &Path, html: &str) -> std::io::Result<()> {
+    let parent = path.parent().unwrap_or_else(|| Path::new("."));
+    for sequence in 0..128 {
+        let temporary = parent.join(format!(".cargo-twins-{}-{sequence}.tmp", std::process::id()));
+        let mut output = match fs::OpenOptions::new().write(true).create_new(true).open(&temporary) {
+            Ok(output) => output,
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(error) => return Err(error),
+        };
+        let written = output.write_all(html.as_bytes());
+        drop(output);
+        let result = written.and_then(|_| fs::rename(&temporary, path));
+        if result.is_err() {
+            let _ = fs::remove_file(&temporary);
+        }
+        return result;
+    }
+    Err(std::io::Error::new(std::io::ErrorKind::AlreadyExists, "unable to create a temporary report"))
+}
+
 fn run() -> Result<u8, String> {
     let mut args: Vec<_> = env::args().skip(1).collect();
     if args.first().map(String::as_str) == Some("twins") {
@@ -34,10 +55,13 @@ fn run() -> Result<u8, String> {
     let changes = cargo_twins::compare(&before, &after)?;
     if let Some(file) = report {
         let destination = fs::canonicalize(&file).ok();
-        if paths.iter().any(|p| destination.is_some() && fs::canonicalize(p).ok() == destination) {
+        if paths
+            .iter()
+            .any(|p| destination.is_some() && fs::canonicalize(p).ok() == destination)
+        {
             return Err("report path must differ from both input paths".into());
         }
-        fs::write(&file, cargo_twins::html(&changes)).map_err(|e| format!("{file}: {e}"))?;
+        write_report(Path::new(&file), &cargo_twins::html(&changes)).map_err(|e| format!("{file}: {e}"))?;
     }
     print!("{}", cargo_twins::text(&changes));
     Ok(u8::from(

@@ -30,6 +30,10 @@ jobs:
           set -e
           test "$status" -eq 1
           cargo twins proof/before.json proof/before.json --check
+          ln proof/before.json proof/alias.html
+          cargo twins proof/before.json proof/after.json --html proof/alias.html
+          cmp examples/before.json proof/before.json
+          cmp proof/index.html proof/alias.html
           cp Cargo.lock proof/Cargo.lock
           cp examples/before/Cargo.lock proof/before.lock
           cp examples/after/Cargo.lock proof/after.lock
