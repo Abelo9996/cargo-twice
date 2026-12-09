@@ -47,4 +47,4 @@ Each route is one shortest path from any workspace member, using the dependency 
 
 Run `cargo test` from this repo. Run `python3 examples/rebuild.py /tmp/twins-example --locked` to rebuild the two snapshots, then compare them with `cargo twins /tmp/twins-example/before.json /tmp/twins-example/after.json`. The snapshots omit machine-specific paths. CI checks the reported routes against the real Cargo resolution.
 
-A useful contribution is a small pair of snapshots where a route or classification surprised you. Include the expected result and the Cargo options you used.
+A useful contribution is a small pair of snapshots where a route or classification surprised you. Include the expected result and the Cargo options you used. See the [open request for a real update that resolved a duplicate](https://github.com/Abelo9996/cargo-twins/issues/1).

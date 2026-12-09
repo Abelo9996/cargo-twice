@@ -9,14 +9,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Compile and test
         run: |
-          cargo fmt
+          cargo fmt -- --check
           cargo test --locked
           cargo build --locked
       - name: Reproduce the example from its manifests and exercise the Cargo subcommand
         run: |
           mkdir -p proof
           python3 examples/rebuild.py proof --locked
-          export PATH="$PWD/target/debug:$PATH"
+          cargo install --locked --git "file://$PWD" --root "$RUNNER_TEMP/twins-install"
+          export PATH="$RUNNER_TEMP/twins-install/bin:$PATH"
           cargo twins --demo > proof/demo.txt
           cargo twins proof/before.json proof/after.json --html proof/index.html > proof/rebuilt.txt
           diff -u examples/before.json proof/before.json

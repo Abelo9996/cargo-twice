@@ -5,8 +5,15 @@ const USAGE: &str = "cargo twins BEFORE.json AFTER.json [--html REPORT.html] [--
 fn write_report(path: &Path, html: &str) -> std::io::Result<()> {
     let parent = path.parent().unwrap_or_else(|| Path::new("."));
     for sequence in 0..128 {
-        let temporary = parent.join(format!(".cargo-twins-{}-{sequence}.tmp", std::process::id()));
-        let mut output = match fs::OpenOptions::new().write(true).create_new(true).open(&temporary) {
+        let temporary = parent.join(format!(
+            ".cargo-twins-{}-{sequence}.tmp",
+            std::process::id()
+        ));
+        let mut output = match fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .open(&temporary)
+        {
             Ok(output) => output,
             Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
             Err(error) => return Err(error),
@@ -19,7 +26,10 @@ fn write_report(path: &Path, html: &str) -> std::io::Result<()> {
         }
         return result;
     }
-    Err(std::io::Error::new(std::io::ErrorKind::AlreadyExists, "unable to create a temporary report"))
+    Err(std::io::Error::new(
+        std::io::ErrorKind::AlreadyExists,
+        "unable to create a temporary report",
+    ))
 }
 
 fn run() -> Result<u8, String> {
@@ -61,7 +71,8 @@ fn run() -> Result<u8, String> {
         {
             return Err("report path must differ from both input paths".into());
         }
-        write_report(Path::new(&file), &cargo_twins::html(&changes)).map_err(|e| format!("{file}: {e}"))?;
+        write_report(Path::new(&file), &cargo_twins::html(&changes))
+            .map_err(|e| format!("{file}: {e}"))?;
     }
     print!("{}", cargo_twins::text(&changes));
     Ok(u8::from(
