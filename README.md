@@ -13,6 +13,8 @@ receipt 0.1.0 → itoa 1.0.15
 receipt 0.1.0 → serde_json 1.0.64 → itoa 0.4.8
 ```
 
+[See how the duplicate was resolved](https://abelo9996.github.io/cargo-twins/resolved.html). Updating the example’s `serde_json` from 1.0.64 to 1.0.81 lets it share the direct `itoa 1.0.15` dependency. The two old routes collapse to one version. [Reproduce the update from the locked manifests](examples/unified/README.md).
+
 ## Try the example
 
 With Rust and Cargo installed, run:
@@ -47,4 +49,4 @@ Each route is one shortest path from any workspace member, using the dependency 
 
 Run `cargo test` from this repo. Run `python3 examples/rebuild.py /tmp/twins-example --locked` to rebuild the two snapshots, then compare them with `cargo twins /tmp/twins-example/before.json /tmp/twins-example/after.json`. The snapshots omit machine-specific paths. CI checks the reported routes against the real Cargo resolution.
 
-A useful contribution is a small pair of snapshots where a route or classification surprised you. Include the expected result and the Cargo options you used. See the [open request for a real update that resolved a duplicate](https://github.com/Abelo9996/cargo-twins/issues/1).
+A useful contribution is a small pair of snapshots where a route or classification surprised you. Include the expected result and the Cargo options you used. [The resolved example](examples/unified/README.md) shows the evidence to include.
