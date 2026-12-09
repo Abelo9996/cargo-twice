@@ -1,0 +1,52 @@
+{
+  "packages": [
+    {
+      "id": "receipt@0.1.0",
+      "name": "receipt",
+      "version": "0.1.0"
+    },
+    {
+      "id": "itoa@1.0.15",
+      "name": "itoa",
+      "version": "1.0.15"
+    },
+    {
+      "id": "serde_json@1.0.64",
+      "name": "serde_json",
+      "version": "1.0.64"
+    },
+    {
+      "id": "itoa@0.4.8",
+      "name": "itoa",
+      "version": "0.4.8"
+    }
+  ],
+  "workspace_members": [
+    "receipt@0.1.0"
+  ],
+  "resolve": {
+    "nodes": [
+      {
+        "id": "receipt@0.1.0",
+        "dependencies": [
+          "itoa@1.0.15",
+          "serde_json@1.0.64"
+        ]
+      },
+      {
+        "id": "itoa@1.0.15",
+        "dependencies": []
+      },
+      {
+        "id": "serde_json@1.0.64",
+        "dependencies": [
+          "itoa@0.4.8"
+        ]
+      },
+      {
+        "id": "itoa@0.4.8",
+        "dependencies": []
+      }
+    ]
+  }
+}
