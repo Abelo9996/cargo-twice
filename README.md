@@ -16,7 +16,7 @@ receipt 0.1.0 → serde_json 1.0.64 → itoa 0.4.8
 With Rust and Cargo installed, run:
 
 ```sh
-cargo install --git https://github.com/Abelo9996/cargo-twins
+cargo install --locked --git https://github.com/Abelo9996/cargo-twins
 cargo twins --demo --html twins.html
 ```
 

@@ -1,14 +1,14 @@
 {
   "packages": [
     {
-      "id": "receipt@0.1.0",
-      "name": "receipt",
-      "version": "0.1.0"
-    },
-    {
       "id": "itoa@1.0.15",
       "name": "itoa",
       "version": "1.0.15"
+    },
+    {
+      "id": "receipt@0.1.0",
+      "name": "receipt",
+      "version": "0.1.0"
     }
   ],
   "workspace_members": [
@@ -17,14 +17,14 @@
   "resolve": {
     "nodes": [
       {
+        "id": "itoa@1.0.15",
+        "dependencies": []
+      },
+      {
         "id": "receipt@0.1.0",
         "dependencies": [
           "itoa@1.0.15"
         ]
-      },
-      {
-        "id": "itoa@1.0.15",
-        "dependencies": []
       }
     ]
   }

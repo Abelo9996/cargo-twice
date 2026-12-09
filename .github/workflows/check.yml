@@ -10,15 +10,18 @@ jobs:
       - name: Compile and test
         run: |
           cargo fmt
-          cargo test
-          cargo build
+          cargo test --locked
+          cargo build --locked
       - name: Reproduce the example from its manifests and exercise the Cargo subcommand
         run: |
           mkdir -p proof
-          python3 examples/rebuild.py proof
+          python3 examples/rebuild.py proof --locked
           export PATH="$PWD/target/debug:$PATH"
           cargo twins --demo > proof/demo.txt
           cargo twins proof/before.json proof/after.json --html proof/index.html > proof/rebuilt.txt
+          diff -u examples/before.json proof/before.json
+          diff -u examples/after.json proof/after.json
+          diff -u docs/index.html proof/index.html
           diff -u proof/demo.txt proof/rebuilt.txt
           grep -F 'receipt 0.1.0 → serde_json 1.0.64 → itoa 0.4.8' proof/rebuilt.txt
           set +e
@@ -31,6 +34,11 @@ jobs:
           cp examples/before/Cargo.lock proof/before.lock
           cp examples/after/Cargo.lock proof/after.lock
           cp -R src tests proof/
+      - name: Check the report on desktop and mobile
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/browser/bin/python" tests/browser.py proof/comparison.png
       - uses: actions/upload-artifact@v4
         with:
           name: reproduced-comparison

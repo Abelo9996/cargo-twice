@@ -1,9 +1,9 @@
 {
   "packages": [
     {
-      "id": "receipt@0.1.0",
-      "name": "receipt",
-      "version": "0.1.0"
+      "id": "itoa@0.4.8",
+      "name": "itoa",
+      "version": "0.4.8"
     },
     {
       "id": "itoa@1.0.15",
@@ -11,14 +11,54 @@
       "version": "1.0.15"
     },
     {
+      "id": "proc-macro2@1.0.107",
+      "name": "proc-macro2",
+      "version": "1.0.107"
+    },
+    {
+      "id": "quote@1.0.47",
+      "name": "quote",
+      "version": "1.0.47"
+    },
+    {
+      "id": "receipt@0.1.0",
+      "name": "receipt",
+      "version": "0.1.0"
+    },
+    {
+      "id": "ryu@1.0.23",
+      "name": "ryu",
+      "version": "1.0.23"
+    },
+    {
+      "id": "serde@1.0.230",
+      "name": "serde",
+      "version": "1.0.230"
+    },
+    {
+      "id": "serde_core@1.0.230",
+      "name": "serde_core",
+      "version": "1.0.230"
+    },
+    {
+      "id": "serde_derive@1.0.230",
+      "name": "serde_derive",
+      "version": "1.0.230"
+    },
+    {
       "id": "serde_json@1.0.64",
       "name": "serde_json",
       "version": "1.0.64"
     },
     {
-      "id": "itoa@0.4.8",
-      "name": "itoa",
-      "version": "0.4.8"
+      "id": "syn@3.0.10",
+      "name": "syn",
+      "version": "3.0.10"
+    },
+    {
+      "id": "unicode-ident@1.0.27",
+      "name": "unicode-ident",
+      "version": "1.0.27"
     }
   ],
   "workspace_members": [
@@ -27,6 +67,26 @@
   "resolve": {
     "nodes": [
       {
+        "id": "itoa@0.4.8",
+        "dependencies": []
+      },
+      {
+        "id": "itoa@1.0.15",
+        "dependencies": []
+      },
+      {
+        "id": "proc-macro2@1.0.107",
+        "dependencies": [
+          "unicode-ident@1.0.27"
+        ]
+      },
+      {
+        "id": "quote@1.0.47",
+        "dependencies": [
+          "proc-macro2@1.0.107"
+        ]
+      },
+      {
         "id": "receipt@0.1.0",
         "dependencies": [
           "itoa@1.0.15",
@@ -34,17 +94,47 @@
         ]
       },
       {
-        "id": "itoa@1.0.15",
+        "id": "ryu@1.0.23",
         "dependencies": []
+      },
+      {
+        "id": "serde@1.0.230",
+        "dependencies": [
+          "serde_core@1.0.230"
+        ]
+      },
+      {
+        "id": "serde_core@1.0.230",
+        "dependencies": [
+          "serde_derive@1.0.230"
+        ]
+      },
+      {
+        "id": "serde_derive@1.0.230",
+        "dependencies": [
+          "proc-macro2@1.0.107",
+          "quote@1.0.47",
+          "syn@3.0.10"
+        ]
       },
       {
         "id": "serde_json@1.0.64",
         "dependencies": [
-          "itoa@0.4.8"
+          "itoa@0.4.8",
+          "ryu@1.0.23",
+          "serde@1.0.230"
         ]
       },
       {
-        "id": "itoa@0.4.8",
+        "id": "syn@3.0.10",
+        "dependencies": [
+          "proc-macro2@1.0.107",
+          "quote@1.0.47",
+          "unicode-ident@1.0.27"
+        ]
+      },
+      {
+        "id": "unicode-ident@1.0.27",
         "dependencies": []
       }
     ]
