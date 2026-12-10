@@ -38,6 +38,17 @@ jobs:
           done
           target/debug/cargo-twins evidence/before.json evidence/after.json --html evidence/forge.html > evidence/changes.txt
           cat evidence/changes.txt
+      - name: Compare the same revisions for Linux
+        env:
+          TARGET: x86_64-unknown-linux-gnu
+        run: |
+          mkdir evidence/linux
+          for revision in before after; do
+            cargo metadata --locked --format-version 1 --filter-platform "$TARGET" --manifest-path "forge-$revision/Cargo.toml" > "evidence/linux/$revision.json"
+          done
+          target/debug/cargo-twins evidence/linux/before.json evidence/linux/after.json --html evidence/linux/forge.html > evidence/linux/changes.txt
+          cargo tree --locked --workspace --target "$TARGET" --manifest-path forge-before/Cargo.toml --invert rand@0.8.6 > evidence/linux/inverse-rand.txt
+          cat evidence/linux/changes.txt
       - uses: actions/upload-artifact@v4
         with:
           name: forge-comparison
