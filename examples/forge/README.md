@@ -19,6 +19,8 @@ Open `forge.html` and find **rand**. Each version shows one shortest route from 
 
 ### Review the Linux target
 
+[Open the Linux result at rand](https://abelo9996.github.io/cargo-twins/forge-linux.html#rand). With Cargo 1.100.1 and default features, 10 crate names changed duplicate status or versions on Linux, compared with 21 across all targets. The two old rand paths and the surviving 0.10.4 path are identical in both captures. Crates with `windows` names account for 9 of the 11 names absent from the Linux comparison. [Inspect the four original metadata files](https://github.com/Abelo9996/cargo-twins/actions/runs/48447725263).
+
 To review a Linux build, add `--filter-platform x86_64-unknown-linux-gnu` to **both** metadata commands above. Keep the locked revisions, Cargo version and default features the same. Compare the resulting snapshots with the same `cargo twins` command. For an independent view of the older path, run this from the before checkout:
 
 ```sh
