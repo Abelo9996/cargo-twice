@@ -39,6 +39,8 @@ cargo twins ../before.json ../after.json --html twins.html
 
 Add `--check` to exit with status 1 when a crate goes from zero or one version to multiple versions. Status 0 means no newly duplicated crate names. Invalid input exits with status 2.
 
+[Compare a real Forge workspace update](examples/forge/) with two pinned revisions and the same metadata command.
+
 ## Reading a result
 
 **Introduced** means a crate now has multiple reachable versions. **Resolved** means it previously had several and now has at most one. **Changed** means it has multiple versions in both snapshots but their version sets differ. A version upgrade on its own produces no entry.

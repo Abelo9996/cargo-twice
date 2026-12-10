@@ -1,0 +1,45 @@
+name: Reproduce the Forge workspace update
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'examples/forge/**'
+      - '.github/workflows/forge-example.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build cargo-twins
+        run: cargo build --locked
+      - uses: actions/checkout@v4
+        with:
+          repository: ferrosadb/forge
+          ref: a90a17daebc82c88fb45e773fc72c4e977387ddb
+          path: forge-before
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ferrosadb/forge
+          ref: 9273431ec5f8bae254baa7c3612dbded8d84fc8b
+          path: forge-after
+          persist-credentials: false
+      - name: Capture the locked graphs and compare them
+        run: |
+          mkdir evidence
+          cargo --version > evidence/cargo-version.txt
+          for revision in before after; do
+            cargo metadata --locked --format-version 1 --manifest-path "forge-$revision/Cargo.toml" > "evidence/$revision.json"
+          done
+          target/debug/cargo-twins evidence/before.json evidence/after.json --html evidence/forge.html > evidence/changes.txt
+          cat evidence/changes.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forge-comparison
+          path: evidence/
+          if-no-files-found: error
