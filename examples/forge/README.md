@@ -1,0 +1,18 @@
+# Compare two revisions of a Rust workspace
+
+[Forge PR #56](https://github.com/ferrosadb/forge/pull/56) updated the dependencies of a multi-crate CLI. To see which workspace member brought in each version of `rand`, compare the Cargo resolutions on either side of the change. Install cargo-twins from the [project README](../../README.md#try-the-example) first.
+
+From a temporary working directory, run:
+
+```sh
+git clone https://github.com/ferrosadb/forge.git
+git -C forge checkout --detach a90a17daebc82c88fb45e773fc72c4e977387ddb
+cargo metadata --locked --format-version 1 --manifest-path forge/Cargo.toml > before.json
+git -C forge checkout --detach 9273431ec5f8bae254baa7c3612dbded8d84fc8b
+cargo metadata --locked --format-version 1 --manifest-path forge/Cargo.toml > after.json
+cargo twins before.json after.json --html forge.html
+```
+
+Open `forge.html` and find **rand**. Each version shows one shortest route from any workspace member. Cargo's default unfiltered resolution can include development and platform-specific dependencies. For an independent check, run `cargo tree --locked --workspace --target all --invert rand@VERSION` inside the matching checkout with the version from the report.
+
+The [hosted comparison](https://github.com/Abelo9996/cargo-twins/actions/workflows/forge-example.yml) saves both metadata captures, the Cargo version, the text output and the standalone HTML. For a follow-up, share two pinned revisions and the name of the dependency you investigated.
