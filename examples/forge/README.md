@@ -17,4 +17,14 @@ cargo twins before.json after.json --html forge.html
 
 Open `forge.html` and find **rand**. Each version shows one shortest route from any workspace member. Cargo's default unfiltered resolution can include development and platform-specific dependencies. For an independent check, run `cargo tree --locked --workspace --target all --invert rand@VERSION` inside the matching checkout with the version from the report.
 
+### Review the Linux target
+
+To review a Linux build, add `--filter-platform x86_64-unknown-linux-gnu` to **both** metadata commands above. Keep the locked revisions, Cargo version and default features the same. Compare the resulting snapshots with the same `cargo twins` command. For an independent view of the older path, run this from the before checkout:
+
+```sh
+cargo tree --locked --workspace --target x86_64-unknown-linux-gnu --invert rand@0.8.6
+```
+
+The hosted artifact keeps the Linux snapshots, text and report under `linux/`. Its top level holds the original all-target comparison.
+
 The [hosted comparison](https://github.com/Abelo9996/cargo-twins/actions/workflows/forge-example.yml) saves both metadata captures, the Cargo version, the text output and the standalone HTML. For a follow-up, share two pinned revisions and the name of the dependency you investigated.
