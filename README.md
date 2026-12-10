@@ -39,7 +39,7 @@ cargo twins ../before.json ../after.json --html twins.html
 
 Add `--check` to exit with status 1 when a crate goes from zero or one version to multiple versions. Status 0 means no newly duplicated crate names. Invalid input exits with status 2.
 
-[Compare a real Forge workspace update](examples/forge/) with two pinned revisions and the same metadata command.
+[Follow rand from two versions to one in Forge](https://abelo9996.github.io/cargo-twins/forge.html#rand). The report traces the old 0.8.6 route through Scylla. [Rebuild both workspace snapshots](examples/forge/) from the pinned revisions.
 
 ## Reading a result
 
