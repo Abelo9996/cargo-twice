@@ -2,6 +2,8 @@
 
 [Forge PR #56](https://github.com/ferrosadb/forge/pull/56) updated the dependencies of a multi-crate CLI. To see which workspace member brought in each version of `rand`, compare the Cargo resolutions on either side of the change. Install cargo-twins from the [project README](../../README.md#try-the-example) first.
 
+[Open the measured comparison at rand](https://abelo9996.github.io/cargo-twins/forge.html#rand). Using cargo 1.100.1 (3acc79c0c 2026-11-05), the two before paths came from `forge-tasks → scylla → rand 0.8.6` and `forge-dsm-analyze → rand 0.9.4`. After the update, `forge-dsm-analyze → rand 0.10.4` remained. [Download the original hosted captures and report](https://github.com/Abelo9996/cargo-twins/actions/runs/48443433275).
+
 From a temporary working directory, run:
 
 ```sh
