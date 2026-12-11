@@ -31,7 +31,9 @@ jobs:
         run: |
           python3 examples/ripgrep/capture.py rg-before rg-after proof
           cargo run --locked -- proof/before.json proof/after.json --html proof/ripgrep.html > proof/result.txt
-          cat proof/result.txt
+          python3 examples/ripgrep/capture.py rg-before rg-after proof/all --all-targets
+          cargo run --locked -- proof/all/before.json proof/all/after.json --html proof/all/ripgrep.html > proof/all/result.txt
+          cat proof/result.txt proof/all/result.txt
       - uses: actions/upload-artifact@v4
         with:
           name: ripgrep-comparison
