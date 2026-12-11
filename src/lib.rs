@@ -156,6 +156,22 @@ pub fn text(changes: &[Change]) -> String {
             change.before.len(),
             change.after.len()
         ));
+        if change.status == "changed" && change.before.len() == change.after.len() {
+            for version in change
+                .before
+                .keys()
+                .filter(|v| !change.after.contains_key(*v))
+            {
+                out.push_str(&format!("  removed version {version}\n"));
+            }
+            for version in change
+                .after
+                .keys()
+                .filter(|v| !change.before.contains_key(*v))
+            {
+                out.push_str(&format!("  added version {version}\n"));
+            }
+        }
         for (label, side) in [("before", &change.before), ("after", &change.after)] {
             for route in side.values() {
                 out.push_str(&format!("  {label}  {}\n", route.join(" → ")));
