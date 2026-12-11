@@ -25,7 +25,7 @@ jobs:
           cargo twice proof/before.json proof/after.json --html proof/index.html > proof/rebuilt.txt
           diff -u examples/before.json proof/before.json
           diff -u examples/after.json proof/after.json
-          diff -u docs/index.html proof/index.html
+          diff -u docs/example.html proof/index.html
           diff -u proof/demo.txt proof/rebuilt.txt
           cargo metadata --locked --format-version 1 --manifest-path examples/after/Cargo.toml > "$RUNNER_TEMP/before-update.json"
           cargo metadata --locked --format-version 1 --manifest-path examples/unified/Cargo.toml > "$RUNNER_TEMP/after-update.json"
