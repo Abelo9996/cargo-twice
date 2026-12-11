@@ -5,7 +5,7 @@ use std::{
     process::ExitCode,
 };
 
-const USAGE: &str = "cargo twice BEFORE.json AFTER.json [--html REPORT.html] [--check] [--check-growth]\ncargo twice --demo | --ripgrep [--html REPORT.html] [--check] [--check-growth]\n--check exits 1 for newly duplicated crates.\n--check-growth exits 1 when an already duplicated crate gains versions.\nUse - for either snapshot to read cargo metadata from standard input.";
+const USAGE: &str = "cargo twice BEFORE.json AFTER.json [--html REPORT.html] [--check] [--check-growth]\ncargo twice --demo | --ripgrep [--html REPORT.html] [--check] [--check-growth]\n--check exits 1 for newly duplicated crates.\n--check-growth exits 1 when an already duplicated crate gains versions.\nPass both flags to check both cases. Replacing a version at the same count passes both.\nUse - for either snapshot to read cargo metadata from standard input.";
 // Replace the directory entry so writing a report cannot truncate a hard-linked input.
 fn write_report(path: &Path, html: &str) -> std::io::Result<()> {
     let parent = path.parent().unwrap_or_else(|| Path::new("."));

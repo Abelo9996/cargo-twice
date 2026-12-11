@@ -103,17 +103,34 @@ fn growth_gate_checks_only_crates_that_were_already_duplicated() {
     grown["packages"].as_array_mut().unwrap().push(json!({
         "id": "another-itoa", "name": "itoa", "version": "0.3.4"
     }));
+    let mut replacement: Value = serde_json::from_slice(AFTER).unwrap();
+    replacement["packages"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .find(|package| package["id"] == "itoa@1.0.15")
+        .unwrap()["version"] = json!("1.0.16");
+    let replacement = replacement.to_string();
     let grown = grown.to_string();
     for (baseline, candidate, old_status, growth_status) in [
         (BEFORE, AFTER, 1, 0),
         (AFTER, grown.as_bytes(), 0, 1),
         (grown.as_bytes(), AFTER, 0, 0),
+        (AFTER, replacement.as_bytes(), 0, 0),
     ] {
         std::fs::write(&path, baseline).unwrap();
-        for (flag, expected) in [("--check", old_status), ("--check-growth", growth_status)] {
+        for (flags, expected) in [
+            (&["--check"][..], old_status),
+            (&["--check-growth"][..], growth_status),
+            (
+                &["--check", "--check-growth"][..],
+                old_status.max(growth_status),
+            ),
+        ] {
             let mut child = Command::new(env!("CARGO_BIN_EXE_cargo-twice"))
                 .arg(&path)
-                .args(["-", flag])
+                .arg("-")
+                .args(flags)
                 .stdin(Stdio::piped())
                 .stdout(Stdio::piped())
                 .stderr(Stdio::piped())
