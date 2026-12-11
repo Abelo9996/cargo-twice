@@ -143,6 +143,8 @@ pub fn compare(before: &[u8], after: &[u8]) -> Result<Vec<Change>, String> {
     Ok(changes)
 }
 
+const CHECK_REMEDIATION: &str = "Review the parent on each path, update compatible dependency requirements, and rerun --check. Some version requirements cannot be unified.";
+
 pub fn text(changes: &[Change]) -> String {
     if changes.is_empty() {
         return "No changes to duplicate versions.\n".into();
@@ -179,7 +181,8 @@ pub fn text(changes: &[Change]) -> String {
         }
     }
     if changes.iter().any(|change| change.status == "introduced") {
-        out.push_str("Review the parent on each path, update compatible dependency requirements, and rerun --check. Some version requirements cannot be unified.\n");
+        out.push_str(CHECK_REMEDIATION);
+        out.push('\n');
     }
     out
 }
@@ -226,6 +229,9 @@ pub fn html(changes: &[Change]) -> String {
             body.push_str("</section>");
         }
         body.push_str("</div></article>");
+    }
+    if changes.iter().any(|change| change.status == "introduced") {
+        body.push_str(&format!("<p>{CHECK_REMEDIATION}</p>"));
     }
     if changes.is_empty() {
         body.push_str("<article><h2>No changes to duplicate versions.</h2></article>");
