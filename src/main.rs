@@ -80,6 +80,9 @@ fn run() -> Result<u8, String> {
             "--check" => check = true,
             "--check-growth" => check_growth = true,
             "--html" => {
+                if report.is_some() {
+                    return Err("pass --html once with a single report path".into());
+                }
                 report = Some(
                     iter.next()
                         .filter(|path| !path.starts_with('-'))

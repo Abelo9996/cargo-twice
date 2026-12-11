@@ -188,3 +188,13 @@ fn an_empty_snapshot_file_names_the_path_and_capture_command() {
     assert!(message.contains("empty snapshot.json contained no snapshot"));
     assert!(message.contains("cargo metadata --format-version 1"));
 }
+
+#[test]
+fn rejects_ambiguous_report_destinations() {
+    let result = std::process::Command::new(env!("CARGO_BIN_EXE_cargo-twice"))
+        .args(["--ripgrep", "--html", "first.html", "--html", "second.html"])
+        .output()
+        .unwrap();
+    assert_eq!(result.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&result.stderr).contains("pass --html once"));
+}
