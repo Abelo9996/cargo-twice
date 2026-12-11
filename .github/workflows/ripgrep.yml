@@ -1,0 +1,38 @@
+name: Reproduce the ripgrep comparison
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'examples/ripgrep/**'
+      - '.github/workflows/ripgrep.yml'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: BurntSushi/ripgrep
+          ref: 4649aa9700619f94cf9c66876e9549d83420e16c
+          path: rg-before
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: BurntSushi/ripgrep
+          ref: af60c2de9d85e7f3d81c78601669468cf02dabab
+          path: rg-after
+          persist-credentials: false
+      - name: Compare the locked Linux dependency graphs
+        run: |
+          python3 examples/ripgrep/capture.py rg-before rg-after proof
+          cargo run --locked -- proof/before.json proof/after.json --html proof/ripgrep.html > proof/result.txt
+          cat proof/result.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ripgrep-comparison
+          path: proof/
