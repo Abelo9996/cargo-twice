@@ -1,12 +1,12 @@
 use std::{env, fs, io::Write, path::Path, process::ExitCode};
 
-const USAGE: &str = "cargo twins BEFORE.json AFTER.json [--html REPORT.html] [--check]\ncargo twins --demo | --ripgrep [--html REPORT.html] [--check]";
+const USAGE: &str = "cargo twice BEFORE.json AFTER.json [--html REPORT.html] [--check]\ncargo twice --demo | --ripgrep [--html REPORT.html] [--check]";
 // Replace the directory entry so writing a report cannot truncate a hard-linked input.
 fn write_report(path: &Path, html: &str) -> std::io::Result<()> {
     let parent = path.parent().unwrap_or_else(|| Path::new("."));
     for sequence in 0..128 {
         let temporary = parent.join(format!(
-            ".cargo-twins-{}-{sequence}.tmp",
+            ".cargo-twice-{}-{sequence}.tmp",
             std::process::id()
         ));
         let mut output = match fs::OpenOptions::new()
@@ -34,7 +34,7 @@ fn write_report(path: &Path, html: &str) -> std::io::Result<()> {
 
 fn run() -> Result<u8, String> {
     let mut args: Vec<_> = env::args().skip(1).collect();
-    if args.first().map(String::as_str) == Some("twins") {
+    if matches!(args.first().map(String::as_str), Some("twice" | "twins")) {
         args.remove(0);
     }
     if args.iter().any(|a| a == "--help" || a == "-h") {
@@ -70,7 +70,7 @@ fn run() -> Result<u8, String> {
         (None, [a, b]) => (load(a)?, load(b)?),
         _ => return Err(USAGE.into()),
     };
-    let changes = cargo_twins::compare(&before, &after)?;
+    let changes = cargo_twice::compare(&before, &after)?;
     if let Some(file) = report {
         let destination = fs::canonicalize(&file).ok();
         if paths
@@ -79,10 +79,10 @@ fn run() -> Result<u8, String> {
         {
             return Err("report path must differ from both input paths".into());
         }
-        write_report(Path::new(&file), &cargo_twins::html(&changes))
+        write_report(Path::new(&file), &cargo_twice::html(&changes))
             .map_err(|e| format!("{file}: {e}"))?;
     }
-    print!("{}", cargo_twins::text(&changes));
+    print!("{}", cargo_twice::text(&changes));
     Ok(u8::from(
         check && changes.iter().any(|c| c.status == "introduced"),
     ))

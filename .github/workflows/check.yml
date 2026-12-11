@@ -19,30 +19,30 @@ jobs:
         run: |
           mkdir -p proof
           python3 examples/rebuild.py proof --locked
-          cargo install --locked --git "file://$PWD" --root "$RUNNER_TEMP/twins-install"
-          export PATH="$RUNNER_TEMP/twins-install/bin:$PATH"
-          cargo twins --demo > proof/demo.txt
-          cargo twins proof/before.json proof/after.json --html proof/index.html > proof/rebuilt.txt
+          cargo install --locked --git "file://$PWD" --root "$RUNNER_TEMP/twice-install"
+          export PATH="$RUNNER_TEMP/twice-install/bin:$PATH"
+          cargo twice --demo > proof/demo.txt
+          cargo twice proof/before.json proof/after.json --html proof/index.html > proof/rebuilt.txt
           diff -u examples/before.json proof/before.json
           diff -u examples/after.json proof/after.json
-          diff -u docs/index.html proof/index.html
+          diff -u docs/example.html proof/index.html
           diff -u proof/demo.txt proof/rebuilt.txt
           cargo metadata --locked --format-version 1 --manifest-path examples/after/Cargo.toml > "$RUNNER_TEMP/before-update.json"
           cargo metadata --locked --format-version 1 --manifest-path examples/unified/Cargo.toml > "$RUNNER_TEMP/after-update.json"
-          cargo twins "$RUNNER_TEMP/before-update.json" "$RUNNER_TEMP/after-update.json" --html proof/resolved.html --check > proof/resolved.txt
+          cargo twice "$RUNNER_TEMP/before-update.json" "$RUNNER_TEMP/after-update.json" --html proof/resolved.html --check > proof/resolved.txt
           diff -u docs/resolved.html proof/resolved.html
           grep -F 'resolved  itoa  (2 → 1 versions)' proof/resolved.txt
           cargo tree --locked --manifest-path examples/unified/Cargo.toml --invert itoa | tee proof/surviving-route.txt
           grep -F 'serde_json v1.0.81' proof/surviving-route.txt
           grep -F 'receipt 0.1.0 → serde_json 1.0.64 → itoa 0.4.8' proof/rebuilt.txt
           set +e
-          cargo twins --demo --check
+          cargo twice --demo --check
           status=$?
           set -e
           test "$status" -eq 1
-          cargo twins proof/before.json proof/before.json --check
+          cargo twice proof/before.json proof/before.json --check
           ln proof/before.json proof/alias.html
-          cargo twins proof/before.json proof/after.json --html proof/alias.html
+          cargo twice proof/before.json proof/after.json --html proof/alias.html
           cmp examples/before.json proof/before.json
           cmp proof/index.html proof/alias.html
           cp Cargo.lock proof/Cargo.lock

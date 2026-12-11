@@ -8,6 +8,8 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=shutil.which("google-chrome"))
     page = browser.new_page(viewport={"width": 1000, "height": 760})
     page.goto(Path("docs/index.html").resolve().as_uri())
+    page.wait_for_url("**/ripgrep.html")
+    page.goto(Path("docs/example.html").resolve().as_uri())
     section = page.locator("section").filter(has=page.get_by_role("heading", name="After 2 versions"))
     route = section.locator("details").filter(has=page.get_by_text("0.4.8", exact=True))
     expect(route.locator("li")).to_have_text(["receipt 0.1.0", "serde_json 1.0.64", "itoa 0.4.8"])
