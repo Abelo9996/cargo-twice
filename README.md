@@ -2,7 +2,12 @@
 
 Rust dependency diff for Cargo. Compare 2 revisions and trace the parent that pulled in a second crate version. Run it locally or in CI.
 
-[![Two cfg-if versions in ripgrep 13 collapse to one in ripgrep 14 with all features enabled on Linux.](docs/ripgrep-preview.png)](https://abelo9996.github.io/cargo-twice/ripgrep.html)
+<a href="https://abelo9996.github.io/cargo-twice/ripgrep.html">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/ripgrep-preview.png">
+  <img src="docs/walkthrough.gif" alt="See which dependency path ripgrep removed" width="880">
+</picture>
+</a>
 
 ```sh
 cargo install --locked --git https://github.com/Abelo9996/cargo-twice && cargo twice --ripgrep
