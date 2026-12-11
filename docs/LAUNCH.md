@@ -4,7 +4,7 @@
 
 **Show HN: Compare two Cargo graphs and trace the crate versions that changed**
 
-I built this for Rust maintainers reviewing a dependency update. It traces repeated crate versions back to their parents and can fail CI when a new duplicate appears. It measures dependency resolution and leaves edits to Cargo.toml to the maintainer. Try the ripgrep comparison in your browser. [Open the comparison](https://abelo9996.github.io/cargo-twins/ripgrep.html)
+I built this for Rust maintainers reviewing a dependency update. It traces repeated crate versions back to their parents and can fail CI when a new duplicate appears. It measures dependency resolution and leaves edits to Cargo.toml to the maintainer. Try the ripgrep comparison in your browser. [Open the comparison](https://abelo9996.github.io/cargo-twice/ripgrep.html)
 
 ## Finding
 

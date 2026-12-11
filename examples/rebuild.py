@@ -1,4 +1,4 @@
-"""Capture portable examples from Cargo, retaining the fields cargo-twins reads."""
+"""Capture portable examples from Cargo, retaining the fields cargo-twice reads."""
 import json
 from pathlib import Path
 import subprocess

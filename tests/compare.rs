@@ -1,4 +1,4 @@
-use cargo_twins::{compare, html, text};
+use cargo_twice::{compare, html, text};
 use serde_json::{json, Value};
 
 const BEFORE: &[u8] = include_bytes!("../examples/before.json");
