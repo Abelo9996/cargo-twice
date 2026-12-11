@@ -1,0 +1,6 @@
+--- a/README.md
++++ b/README.md
+@@ -1150,2 +1150,3 @@
+   * [cargo-ebuild](https://crates.io/crates/cargo-ebuild) - cargo extension that can generate ebuilds using the in-tree eclasses
++  * [Abelo9996/cargo-twins](https://github.com/Abelo9996/cargo-twins) [[cargo-twins](https://crates.io/crates/cargo-twins)] - Compare two Cargo resolutions and gate newly duplicated crate versions.
+   * [cargo-edit](https://crates.io/crates/cargo-edit) - allows you to add and list dependencies by reading/writing to your Cargo.toml file from the command line

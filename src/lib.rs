@@ -162,6 +162,9 @@ pub fn text(changes: &[Change]) -> String {
             }
         }
     }
+    if changes.iter().any(|change| change.status == "introduced") {
+        out.push_str("Review the parent on each path, update compatible dependency requirements, and rerun --check. Some version requirements cannot be unified.\n");
+    }
     out
 }
 

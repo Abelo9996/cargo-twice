@@ -49,4 +49,11 @@ with sync_playwright() as pw:
     expect(page.locator("article")).to_have_count(10)
     expect(page.locator("#rand ol")).to_have_count(3)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 1000, "height": 820})
+    page.goto(Path("docs/ripgrep.html").resolve().as_uri())
+    assert page.locator("#cfg-if ol").count() == 3
+    expect(page.get_by_role("heading", name="ripgrep 13 → 14")).to_be_visible()
+    page.locator("main").screenshot(path=str(Path(sys.argv[1]).parent / "ripgrep-preview.png"))
+    page.set_viewport_size({"width": 320, "height": 720})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     browser.close()

@@ -1,30 +1,18 @@
-# cargo-twins
+# Rust dependency checker
 
-**Who brought the second copy?** Compare two Cargo dependency graphs and follow each version back to the workspace member that pulled it in.
+Rust dependency checker for Cargo users. Compare 2 revisions, trace duplicate crate versions to their parents, and block new duplicates in CI. No API keys.
 
-[Explore the dependency comparison](https://abelo9996.github.io/cargo-twins/) · [See the two manifests](examples/)
-
-[![The dependency comparison traces itoa 0.4.8 through serde_json alongside the direct itoa 1.0.15 dependency.](docs/preview.png)](https://abelo9996.github.io/cargo-twins/)
-
-Adding an older JSON serializer to the example brings in a second version of `itoa`. The report shows both routes.
-
-```text
-receipt 0.1.0 → itoa 1.0.15
-receipt 0.1.0 → serde_json 1.0.64 → itoa 0.4.8
-```
-
-[See how the duplicate was resolved](https://abelo9996.github.io/cargo-twins/resolved.html). Updating the example’s `serde_json` from 1.0.64 to 1.0.81 lets it share the direct `itoa 1.0.15` dependency. The two old routes collapse to one version. [Reproduce the update from the locked manifests](examples/unified/README.md).
-
-## Try the example
-
-With Rust and Cargo installed, run:
+[![Two cfg-if versions in ripgrep 13 collapse to one in ripgrep 14 with all features enabled on Linux.](docs/ripgrep-preview.png)](https://abelo9996.github.io/cargo-twins/ripgrep.html)
 
 ```sh
-cargo install --locked --git https://github.com/Abelo9996/cargo-twins
-cargo twins --demo --html twins.html
+cargo install --locked --git https://github.com/Abelo9996/cargo-twins && cargo twins --ripgrep
 ```
 
-Open `twins.html` locally. Expand either version to trace its dependencies. The report is a standalone file you can attach to a review.
+ripgrep 13 → 14 resolved 2 cfg-if versions to 1 with all features enabled on Linux. The default-feature run showed zero duplicate changes. [Reproduce both results](examples/ripgrep/).
+
+The command installs from Git with Cargo and runs the bundled real snapshots. You can also [open the comparison in your browser](https://abelo9996.github.io/cargo-twins/ripgrep.html).
+
+The CLI supports Linux, macOS and Windows.
 
 ## Compare your own change
 
@@ -41,7 +29,7 @@ Add `--check` to exit with status 1 when a crate goes from zero or one version t
 
 [Follow rand from two versions to one in Forge](https://abelo9996.github.io/cargo-twins/forge.html#rand). The report traces the old 0.8.6 route through Scylla. [Rebuild both workspace snapshots](examples/forge/) from the pinned revisions.
 
-## Reading a result
+## Limits
 
 **Introduced** means a crate now has multiple reachable versions. **Resolved** means it previously had several and now has at most one. **Changed** means it has multiple versions in both snapshots but their version sets differ. A version upgrade on its own produces no entry.
 
