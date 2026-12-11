@@ -159,3 +159,12 @@ fn growth_gate_checks_only_crates_that_were_already_duplicated() {
     }
     std::fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn html_report_explains_how_to_review_a_new_duplicate() {
+    let introduced = cargo_twice::compare(BEFORE, AFTER).unwrap();
+    let resolved = cargo_twice::compare(AFTER, BEFORE).unwrap();
+    let next_step = "update compatible dependency requirements, and rerun --check";
+    assert!(cargo_twice::html(&introduced).contains(next_step));
+    assert!(!cargo_twice::html(&resolved).contains(next_step));
+}
