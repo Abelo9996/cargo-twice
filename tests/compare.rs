@@ -81,3 +81,50 @@ fn stdin_works_on_either_side_and_preserves_gate_status() {
         .unwrap()
         .contains("only one"));
 }
+
+#[test]
+fn growth_gate_checks_only_crates_that_were_already_duplicated() {
+    use std::io::Write;
+    use std::process::{Command, Stdio};
+
+    let root = std::env::temp_dir().join(format!("cargo-twice-growth-{}", std::process::id()));
+    std::fs::create_dir(&root).unwrap();
+    let path = root.join("baseline.json");
+    let mut grown: Value = serde_json::from_slice(AFTER).unwrap();
+    let nodes = grown["resolve"]["nodes"].as_array_mut().unwrap();
+    nodes
+        .iter_mut()
+        .find(|node| node["id"] == "receipt@0.1.0")
+        .unwrap()["dependencies"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!("another-itoa"));
+    nodes.push(json!({"id": "another-itoa", "dependencies": []}));
+    grown["packages"].as_array_mut().unwrap().push(json!({
+        "id": "another-itoa", "name": "itoa", "version": "0.3.4"
+    }));
+    let grown = grown.to_string();
+    for (baseline, candidate, old_status, growth_status) in [
+        (BEFORE, AFTER, 1, 0),
+        (AFTER, grown.as_bytes(), 0, 1),
+        (grown.as_bytes(), AFTER, 0, 0),
+    ] {
+        std::fs::write(&path, baseline).unwrap();
+        for (flag, expected) in [("--check", old_status), ("--check-growth", growth_status)] {
+            let mut child = Command::new(env!("CARGO_BIN_EXE_cargo-twice"))
+                .arg(&path)
+                .args(["-", flag])
+                .stdin(Stdio::piped())
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped())
+                .spawn()
+                .unwrap();
+            child.stdin.take().unwrap().write_all(candidate).unwrap();
+            assert_eq!(
+                child.wait_with_output().unwrap().status.code(),
+                Some(expected)
+            );
+        }
+    }
+    std::fs::remove_dir_all(root).unwrap();
+}

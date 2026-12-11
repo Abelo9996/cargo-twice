@@ -5,7 +5,7 @@ use std::{
     process::ExitCode,
 };
 
-const USAGE: &str = "cargo twice BEFORE.json AFTER.json [--html REPORT.html] [--check]\ncargo twice --demo | --ripgrep [--html REPORT.html] [--check]\nUse - for either snapshot to read cargo metadata from standard input.";
+const USAGE: &str = "cargo twice BEFORE.json AFTER.json [--html REPORT.html] [--check] [--check-growth]\ncargo twice --demo | --ripgrep [--html REPORT.html] [--check] [--check-growth]\n--check exits 1 for newly duplicated crates.\n--check-growth exits 1 when an already duplicated crate gains versions.\nUse - for either snapshot to read cargo metadata from standard input.";
 // Replace the directory entry so writing a report cannot truncate a hard-linked input.
 fn write_report(path: &Path, html: &str) -> std::io::Result<()> {
     let parent = path.parent().unwrap_or_else(|| Path::new("."));
@@ -60,6 +60,7 @@ fn run() -> Result<u8, String> {
     }
     let mut paths = Vec::new();
     let (mut example, mut check, mut report) = (None, false, None);
+    let mut check_growth = false;
     let mut iter = args.into_iter();
     while let Some(arg) = iter.next() {
         match arg.as_str() {
@@ -69,6 +70,7 @@ fn run() -> Result<u8, String> {
                 }
             }
             "--check" => check = true,
+            "--check-growth" => check_growth = true,
             "--html" => report = Some(iter.next().ok_or("--html needs an output path")?),
             flag if flag != "-" && flag.starts_with('-') => {
                 return Err(format!("unknown option {flag}\n{USAGE}"))
@@ -105,9 +107,15 @@ fn run() -> Result<u8, String> {
             .map_err(|e| format!("{file}: {e}"))?;
     }
     print!("{}", cargo_twice::text(&changes));
-    Ok(u8::from(
-        check && changes.iter().any(|c| c.status == "introduced"),
-    ))
+    let introduced = check && changes.iter().any(|c| c.status == "introduced");
+    let grew = check_growth
+        && changes
+            .iter()
+            .any(|c| c.before.len() >= 2 && c.after.len() > c.before.len());
+    if grew {
+        eprintln!("An already duplicated crate gained versions. Use the reported parent paths to review dependency requirements, then rerun --check-growth.");
+    }
+    Ok(u8::from(introduced || grew))
 }
 fn main() -> ExitCode {
     match run() {

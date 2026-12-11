@@ -28,6 +28,8 @@ Use `-` for either snapshot to read it from standard input. To compare two saved
 
 Add `--check` to exit with status 1 when a crate goes from zero or one version to multiple versions. Status 0 means no newly duplicated crate names. Invalid input exits with status 2.
 
+Add `--check-growth` to exit with status 1 when an already duplicated crate gains versions, such as going from two to three. Pass both flags to fail on either case.
+
 [Follow rand from two versions to one in Forge](https://abelo9996.github.io/cargo-twice/forge.html#rand). The report traces the old 0.8.6 route through Scylla. [Rebuild both workspace snapshots](examples/forge/) from the pinned revisions.
 
 ## Limits
