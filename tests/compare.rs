@@ -75,6 +75,17 @@ fn stdin_works_on_either_side_and_preserves_gate_status() {
         assert_eq!(result.stdout, text(&expected).as_bytes());
     }
 
+    let empty = Command::new(binary)
+        .arg(&base)
+        .arg("-")
+        .stdin(Stdio::null())
+        .output()
+        .unwrap();
+    assert_eq!(empty.status.code(), Some(2));
+    assert!(String::from_utf8(empty.stderr)
+        .unwrap()
+        .contains("Pipe cargo metadata --format-version 1"));
+
     let result = Command::new(binary).args(["-", "-"]).output().unwrap();
     assert_eq!(result.status.code(), Some(2));
     assert!(String::from_utf8(result.stderr)
