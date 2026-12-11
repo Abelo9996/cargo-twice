@@ -43,3 +43,14 @@ jobs:
         with:
           name: ripgrep-comparison
           path: proof/
+      - name: Check the published routes against the fresh all-features capture
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          def card(path):
+              page = Path(path).read_text()
+              return re.findall(r"<section><h3>.*?</section>", page, re.DOTALL)
+          published = card("docs/ripgrep.html")
+          assert len(published) == 2 and published == card("proof/features/ripgrep.html")
+          PY

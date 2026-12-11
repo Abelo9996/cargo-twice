@@ -12,7 +12,7 @@ ripgrep 13 → 14 resolved 2 cfg-if versions to 1 with all features enabled on L
 
 The command installs from Git with Cargo and runs the bundled real snapshots. You can also [open the comparison in your browser](https://abelo9996.github.io/cargo-twins/ripgrep.html).
 
-Supported platforms: Linux, macOS and Windows.
+The CLI supports Linux, macOS and Windows.
 
 ## Compare your own change
 
