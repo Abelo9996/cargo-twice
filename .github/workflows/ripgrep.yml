@@ -18,13 +18,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: BurntSushi/ripgrep
-          ref: 4649aa9700619f94cf9c66876e9549d83420e16c
+          ref: af6b6c543b224d348a8876f0c06245d9ea7929c5
           path: rg-before
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: BurntSushi/ripgrep
-          ref: af60c2de9d85e7f3d81c78601669468cf02dabab
+          ref: 93429d0f85bf86ad5947b10f57e3ad864c60867a
           path: rg-after
           persist-credentials: false
       - name: Compare the locked Linux dependency graphs
