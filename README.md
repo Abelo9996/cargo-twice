@@ -21,9 +21,10 @@ Save the first snapshot outside the checkout before switching revisions. Use the
 ```sh
 cargo metadata --locked --format-version 1 > ../before.json
 # Switch to the revision you want to review.
-cargo metadata --locked --format-version 1 > ../after.json
-cargo twice ../before.json ../after.json --html twice.html
+cargo metadata --locked --format-version 1 | cargo twice ../before.json - --html twice.html
 ```
+
+Use `-` for either snapshot to read it from standard input. To compare two saved snapshots, pass both filenames.
 
 Add `--check` to exit with status 1 when a crate goes from zero or one version to multiple versions. Status 0 means no newly duplicated crate names. Invalid input exits with status 2.
 

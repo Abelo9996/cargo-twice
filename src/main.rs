@@ -1,6 +1,11 @@
-use std::{env, fs, io::Write, path::Path, process::ExitCode};
+use std::{
+    env, fs,
+    io::{self, Read, Write},
+    path::Path,
+    process::ExitCode,
+};
 
-const USAGE: &str = "cargo twice BEFORE.json AFTER.json [--html REPORT.html] [--check]\ncargo twice --demo | --ripgrep [--html REPORT.html] [--check]";
+const USAGE: &str = "cargo twice BEFORE.json AFTER.json [--html REPORT.html] [--check]\ncargo twice --demo | --ripgrep [--html REPORT.html] [--check]\nUse - for either snapshot to read cargo metadata from standard input.";
 // Replace the directory entry so writing a report cannot truncate a hard-linked input.
 fn write_report(path: &Path, html: &str) -> std::io::Result<()> {
     let parent = path.parent().unwrap_or_else(|| Path::new("."));
@@ -32,6 +37,18 @@ fn write_report(path: &Path, html: &str) -> std::io::Result<()> {
     ))
 }
 
+fn load_snapshot(path: &str) -> Result<Vec<u8>, String> {
+    if path == "-" {
+        let mut bytes = Vec::new();
+        io::stdin()
+            .lock()
+            .read_to_end(&mut bytes)
+            .map_err(|e| format!("standard input: {e}"))?;
+        return Ok(bytes);
+    }
+    fs::read(path).map_err(|e| format!("{path}: {e}"))
+}
+
 fn run() -> Result<u8, String> {
     let mut args: Vec<_> = env::args().skip(1).collect();
     if matches!(args.first().map(String::as_str), Some("twice" | "twins")) {
@@ -53,11 +70,12 @@ fn run() -> Result<u8, String> {
             }
             "--check" => check = true,
             "--html" => report = Some(iter.next().ok_or("--html needs an output path")?),
-            flag if flag.starts_with('-') => return Err(format!("unknown option {flag}\n{USAGE}")),
+            flag if flag != "-" && flag.starts_with('-') => {
+                return Err(format!("unknown option {flag}\n{USAGE}"))
+            }
             _ => paths.push(arg),
         }
     }
-    let load = |p: &str| fs::read(p).map_err(|e| format!("{p}: {e}"));
     let (before, after) = match (example.as_deref(), paths.as_slice()) {
         (Some("--demo"), []) => (
             include_bytes!("../examples/before.json").to_vec(),
@@ -67,7 +85,10 @@ fn run() -> Result<u8, String> {
             include_bytes!("../examples/ripgrep/before.json").to_vec(),
             include_bytes!("../examples/ripgrep/after.json").to_vec(),
         ),
-        (None, [a, b]) => (load(a)?, load(b)?),
+        (None, [a, b]) if a == "-" && b == "-" => {
+            return Err("only one snapshot can come from standard input".into());
+        }
+        (None, [a, b]) => (load_snapshot(a)?, load_snapshot(b)?),
         _ => return Err(USAGE.into()),
     };
     let changes = cargo_twice::compare(&before, &after)?;
@@ -75,6 +96,7 @@ fn run() -> Result<u8, String> {
         let destination = fs::canonicalize(&file).ok();
         if paths
             .iter()
+            .filter(|p| p.as_str() != "-")
             .any(|p| destination.is_some() && fs::canonicalize(p).ok() == destination)
         {
             return Err("report path must differ from both input paths".into());
