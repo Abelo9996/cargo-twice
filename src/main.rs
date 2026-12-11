@@ -70,7 +70,9 @@ fn run() -> Result<u8, String> {
             }
             "--check" => check = true,
             "--html" => report = Some(iter.next().ok_or("--html needs an output path")?),
-            flag if flag != "-" && flag.starts_with('-') => return Err(format!("unknown option {flag}\n{USAGE}")),
+            flag if flag != "-" && flag.starts_with('-') => {
+                return Err(format!("unknown option {flag}\n{USAGE}"))
+            }
             _ => paths.push(arg),
         }
     }
