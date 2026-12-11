@@ -55,6 +55,12 @@ with sync_playwright() as pw:
     page.goto(Path("docs/ripgrep.html").resolve().as_uri())
     assert page.locator("#cfg-if ol").count() == 3
     expect(page.get_by_role("heading", name="ripgrep 13 → 14")).to_be_visible()
+    toggle = page.get_by_role("button", name="Collapse paths")
+    toggle.focus()
+    toggle.press("Enter")
+    expect(page.locator("#cfg-if details[open]")).to_have_count(0)
+    page.get_by_role("button", name="Expand paths").press("Enter")
+    expect(page.locator("#cfg-if details[open]")).to_have_count(3)
     page.locator("main").screenshot(path=str(Path(sys.argv[1]).parent / "ripgrep-preview.png"))
     page.set_viewport_size({"width": 320, "height": 720})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
