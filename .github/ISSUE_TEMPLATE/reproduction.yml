@@ -1,0 +1,17 @@
+name: "Report a dependency path discrepancy"
+description: "Include the crate, Cargo target and feature flags, and the two smallest shareable metadata snapshots."
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Input and steps
+      description: "Include the crate, Cargo target and feature flags, and the two smallest shareable metadata snapshots."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and observed result
+      description: Include the project version or commit you used.
+    validations:
+      required: true

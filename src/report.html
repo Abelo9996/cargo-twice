@@ -6,6 +6,34 @@
 <meta property="og:image:alt" content="The dependency comparison traces itoa 0.4.8 through serde_json alongside the direct itoa 1.0.15 dependency.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{color-scheme:light;color:#182827;background:#f5f4e9;font:17px/1.5 system-ui,sans-serif}
-*{box-sizing:border-box}body{max-width:1040px;margin:auto;padding:clamp(16px,5vw,70px)}nav{display:flex;justify-content:space-between;border-bottom:2px solid;padding-bottom:15px}nav b,small,summary,li,header span{font-family:ui-monospace,monospace}a{color:#135e52}h1{font:700 clamp(2.4rem,8vw,5.4rem)/.98 Georgia,serif;letter-spacing:-.05em;max-width:800px;margin:48px 0 16px}.lede{max-width:640px}article{border:2px solid;border-radius:12px;background:#fffef7;margin-top:26px;overflow:hidden}header{background:#173d36;color:white;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:10px}h2,h3{margin:0;overflow-wrap:anywhere}header span{color:#e5f9a3}.sides{display:grid;grid-template-columns:1fr 1fr}.sides section{padding:20px;min-width:0}.sides section+section{border-left:1px solid #a1aaa1;background:#f4f9e8}small{font-weight:400;font-size:.75em;color:#4c6259}details{margin-top:14px}summary{cursor:pointer;overflow-wrap:anywhere}summary b{background:#e4ead7;padding:2px 6px;border-radius:4px}ol{padding-left:18px;margin:12px 0 16px 5px;border-left:2px solid #658b72}li{list-style:none;font-size:.9em;overflow-wrap:anywhere}li:before{content:"↳ ";color:#477150}footer{margin:30px 0;color:#485f53}a:focus-visible,summary:focus-visible{outline:3px solid #ad4c16;outline-offset:3px}@media(max-width:560px){.sides{grid-template-columns:1fr}.sides section+section{border-left:0;border-top:1px solid #a1aaa1}h1{margin-top:32px}}
-</style><nav><b>cargo-twice</b><a href="https://github.com/Abelo9996/cargo-twice">GitHub ↗</a></nav><main><h1>Rust dependency comparison</h1><p class="lede">Compare two Cargo snapshots. Expand a version to follow a shortest path from a workspace member to that crate.</p><!--RESULTS--></main><footer>Counts are distinct versions reachable in each resolved graph. <a href="https://github.com/Abelo9996/cargo-twice#compare-your-own-change">Compare your own change</a></footer></html>
+:root{color-scheme:dark;--bg:#101923;--panel:#192631;--border:#405363;--ink:#f2f6f8;--muted:#b9c9d2;--accent:#8de6bf;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{max-width:1080px;margin:0 auto;padding:clamp(16px,4vw,48px)}nav,article header,.trace-tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{border-bottom:1px solid var(--border);padding-bottom:14px}nav b,summary,li,small,header span{font-family:ui-monospace,monospace}
+nav b{color:var(--accent)}nav b:before{content:"";display:inline-block;width:12px;height:12px;margin-right:11px;border:2px solid currentColor;box-shadow:4px -4px 0 -1px var(--bg),4px -4px 0 0 currentColor}
+a{color:var(--accent);text-underline-offset:.22em}h1{margin:32px 0 10px;font:650 clamp(2.3rem,6vw,4.5rem)/1.04 system-ui,sans-serif;letter-spacing:-.055em}
+.lede{max-width:68ch;color:var(--muted);font-size:1.05rem;margin:0 0 14px}
+.trace-tools{justify-content:flex-end}.trace-tools button{font:600 .86rem/1 system-ui;color:var(--ink);border:1px solid var(--border);border-radius:6px;background:var(--panel);padding:12px 15px;min-height:44px;cursor:pointer}
+article{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:12px 0 22px}
+article header{padding:13px 22px;background:#233643;border-bottom:1px solid var(--border)}
+article header span{color:var(--accent);font-size:.83rem;font-weight:650}h2,h3{margin:0;overflow-wrap:anywhere}h2{font-size:1.3rem}h3{font-size:1.08rem}
+.sides{display:grid;grid-template-columns:1fr 1fr}.sides section{padding:16px 22px;min-width:0}.sides section+section{border-left:1px solid var(--border);background:#172b2b}small{font-size:.78em;font-weight:450;color:var(--muted)}
+details{border-top:1px solid var(--border);margin-top:10px}summary{cursor:pointer;overflow-wrap:anywhere;padding:10px 0;min-height:44px}
+summary b{font-size:.85em;border-radius:4px;background:#314555;padding:3px 6px}ol{padding:0 0 0 15px;margin:0 0 12px 6px;border-left:2px solid #6ea3a2}li{list-style:none;position:relative;font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}
+li:last-child{color:var(--ink);font-weight:650}li:before{content:"";width:9px;border-top:1px solid #6ea3a2;position:absolute;left:-15px;top:.72em}
+footer{margin:24px 0;color:var(--muted)}:focus-visible{outline:3px solid #f0c879;outline-offset:3px}[hidden]{display:none}
+@media(max-width:600px){.sides{grid-template-columns:1fr}.sides section+section{border-left:0;border-top:1px solid var(--border)}h1{margin-top:25px}}
+</style><nav><b>cargo-twice</b><a href="https://github.com/Abelo9996/cargo-twice">GitHub ↗</a></nav><main><h1>Rust dependency comparison</h1><p class="lede">Compare two Cargo snapshots. Expand a version to follow a shortest path from a workspace member to that crate.</p><div class="trace-tools"><button id="route-toggle" type="button" hidden>Collapse paths</button></div><!--RESULTS--></main><footer>Counts are distinct versions reachable in each resolved graph. <a href="https://github.com/Abelo9996/cargo-twice#compare-your-own-change">Compare your own change</a></footer><script>
+const routeToggle = document.getElementById("route-toggle");
+const routes = Array.from(document.querySelectorAll("article details"));
+if (routes.length) {
+  routeToggle.hidden = false;
+  const sync = () => { routeToggle.textContent = routes.some(route => route.open) ? "Collapse paths" : "Expand paths"; };
+  routeToggle.addEventListener("click", () => {
+    const open = !routes.some(route => route.open);
+    for (const route of routes) route.open = open;
+    sync();
+  });
+  for (const route of routes) route.addEventListener("toggle", sync);
+  sync();
+}
+</script></html>
