@@ -168,3 +168,23 @@ fn html_report_explains_how_to_review_a_new_duplicate() {
     assert!(cargo_twice::html(&introduced).contains(next_step));
     assert!(!cargo_twice::html(&resolved).contains(next_step));
 }
+
+#[test]
+fn an_empty_snapshot_file_names_the_path_and_capture_command() {
+    use std::process::Command;
+
+    let empty = std::env::temp_dir().join(format!(
+        "cargo-twice-{}-empty snapshot.json",
+        std::process::id()
+    ));
+    std::fs::write(&empty, b" \n").unwrap();
+    let result = Command::new(env!("CARGO_BIN_EXE_cargo-twice"))
+        .args([&empty, &empty])
+        .output()
+        .unwrap();
+    std::fs::remove_file(&empty).unwrap();
+    assert_eq!(result.status.code(), Some(2));
+    let message = String::from_utf8(result.stderr).unwrap();
+    assert!(message.contains("empty snapshot.json contained no snapshot"));
+    assert!(message.contains("cargo metadata --format-version 1"));
+}

@@ -38,21 +38,23 @@ fn write_report(path: &Path, html: &str) -> std::io::Result<()> {
 }
 
 fn load_snapshot(path: &str) -> Result<Vec<u8>, String> {
-    if path == "-" {
+    let (source, bytes) = if path == "-" {
         let mut bytes = Vec::new();
         io::stdin()
             .lock()
             .read_to_end(&mut bytes)
             .map_err(|e| format!("standard input: {e}"))?;
-        if bytes.iter().all(u8::is_ascii_whitespace) {
-            return Err(
-                "standard input contained no snapshot. Pipe cargo metadata --format-version 1 without --no-deps."
-                    .into(),
-            );
-        }
-        return Ok(bytes);
+        ("standard input", bytes)
+    } else {
+        (path, fs::read(path).map_err(|e| format!("{path}: {e}"))?)
+    };
+    if bytes.iter().all(u8::is_ascii_whitespace) {
+        let action = if path == "-" { "Pipe" } else { "Capture" };
+        return Err(format!(
+            "{source} contained no snapshot. {action} cargo metadata --format-version 1 without --no-deps."
+        ));
     }
-    fs::read(path).map_err(|e| format!("{path}: {e}"))
+    Ok(bytes)
 }
 
 fn run() -> Result<u8, String> {
