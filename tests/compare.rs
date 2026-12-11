@@ -198,3 +198,23 @@ fn rejects_ambiguous_report_destinations() {
     assert_eq!(result.status.code(), Some(2));
     assert!(String::from_utf8_lossy(&result.stderr).contains("pass --html once"));
 }
+
+#[test]
+fn option_terminator_preserves_snapshot_filenames() {
+    use std::fs;
+    use std::process::Command;
+
+    let directory = std::env::temp_dir().join(format!("cargo-twice-dash-{}", std::process::id()));
+    fs::create_dir_all(&directory).unwrap();
+    fs::write(directory.join("--help"), BEFORE).unwrap();
+    fs::write(directory.join("-after.json"), AFTER).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_cargo-twice"))
+        .current_dir(&directory)
+        .args(["--check", "--", "--help", "-after.json"])
+        .output()
+        .unwrap();
+    fs::remove_dir_all(directory).unwrap();
+
+    assert_eq!(output.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&output.stdout).contains("introduced"));
+}
