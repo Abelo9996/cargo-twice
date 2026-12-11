@@ -137,10 +137,13 @@ fn growth_gate_checks_only_crates_that_were_already_duplicated() {
                 .spawn()
                 .unwrap();
             child.stdin.take().unwrap().write_all(candidate).unwrap();
-            assert_eq!(
-                child.wait_with_output().unwrap().status.code(),
-                Some(expected)
-            );
+            let output = child.wait_with_output().unwrap();
+            assert_eq!(output.status.code(), Some(expected));
+            if candidate == replacement.as_bytes() {
+                let text = String::from_utf8(output.stdout).unwrap();
+                assert!(text.contains("removed version 1.0.15"));
+                assert!(text.contains("added version 1.0.16"));
+            }
         }
     }
     std::fs::remove_dir_all(root).unwrap();
