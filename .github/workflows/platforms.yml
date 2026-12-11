@@ -13,4 +13,16 @@ jobs:
       - uses: actions/checkout@v4
       - run: cargo test --locked
       - run: cargo install --locked --path .
-      - run: cargo twins --demo
+      - run: cargo twins --ripgrep
+      - run: cargo package --locked
+  container:
+    runs-on: ubuntu-latest
+    container: rust:1-bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install from the checked-out Git commit and reproduce the public result
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          cargo install --locked --git "file://$GITHUB_WORKSPACE" --rev "$GITHUB_SHA"
+          cargo twins --ripgrep > /tmp/ripgrep.txt
+          diff -u examples/ripgrep/result.txt /tmp/ripgrep.txt

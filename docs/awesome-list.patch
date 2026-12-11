@@ -1,0 +1,10 @@
+--- a/README.md
++++ b/README.md
+@@ -1148,6 +1148,7 @@
+   * [cargo-depgraph](https://crates.io/crates/cargo-depgraph) - Creates dependency graphs for cargo projects using cargo metadata and graphviz
+   * [cargo-do](https://crates.io/crates/cargo-do) - run multiple cargo commands in a row
+   * [cargo-ebuild](https://crates.io/crates/cargo-ebuild) - cargo extension that can generate ebuilds using the in-tree eclasses
++  * [Abelo9996/cargo-twins](https://github.com/Abelo9996/cargo-twins) [[cargo-twins](https://crates.io/crates/cargo-twins)] - Compare two Cargo resolutions and gate newly duplicated crate versions.
+   * [cargo-edit](https://crates.io/crates/cargo-edit) - allows you to add and list dependencies by reading/writing to your Cargo.toml file from the command line
+   * [cargo-generate](https://github.com/cargo-generate/cargo-generate) - A generator of a rust project by leveraging a pre-existing git repository as a template.
+   * [cargo-info](https://crates.io/crates/cargo-info) - queries crates.io for crates details from command line

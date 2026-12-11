@@ -1,0 +1,4 @@
+resolved  cfg-if  (2 → 1 versions)
+  before  grep-searcher 0.1.8 → encoding_rs 0.8.28 → packed_simd_2 0.3.5 → cfg-if 0.1.10
+  before  globset 0.4.7 → log 0.4.14 → cfg-if 1.0.0
+  after  grep-searcher 0.1.12 → encoding_rs 0.8.33 → cfg-if 1.0.0

@@ -3,6 +3,9 @@ name = "cargo-twins"
 version = "0.1.0"
 edition = "2021"
 description = "Trace new duplicate crate versions to their workspace dependency paths"
+repository = "https://github.com/Abelo9996/cargo-twins"
+readme = "README.md"
+include = ["src/**", "tests/**", "Cargo.toml", "Cargo.lock", "README.md", "examples/before.json", "examples/after.json", "examples/ripgrep/before.json", "examples/ripgrep/after.json"]
 publish = false
 
 [dependencies]

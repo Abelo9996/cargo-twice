@@ -1,0 +1,702 @@
+{
+  "packages": [
+    {
+      "id": "0",
+      "name": "aho-corasick",
+      "version": "0.7.18"
+    },
+    {
+      "id": "1",
+      "name": "atty",
+      "version": "0.2.14"
+    },
+    {
+      "id": "2",
+      "name": "base64",
+      "version": "0.13.0"
+    },
+    {
+      "id": "3",
+      "name": "bitflags",
+      "version": "1.2.1"
+    },
+    {
+      "id": "4",
+      "name": "bstr",
+      "version": "0.2.16"
+    },
+    {
+      "id": "5",
+      "name": "bytecount",
+      "version": "0.6.2"
+    },
+    {
+      "id": "6",
+      "name": "cc",
+      "version": "1.0.68"
+    },
+    {
+      "id": "7",
+      "name": "cfg-if",
+      "version": "0.1.10"
+    },
+    {
+      "id": "8",
+      "name": "cfg-if",
+      "version": "1.0.0"
+    },
+    {
+      "id": "9",
+      "name": "clap",
+      "version": "2.33.3"
+    },
+    {
+      "id": "10",
+      "name": "crossbeam-channel",
+      "version": "0.5.1"
+    },
+    {
+      "id": "11",
+      "name": "crossbeam-utils",
+      "version": "0.8.5"
+    },
+    {
+      "id": "12",
+      "name": "encoding_rs",
+      "version": "0.8.28"
+    },
+    {
+      "id": "13",
+      "name": "encoding_rs_io",
+      "version": "0.1.7"
+    },
+    {
+      "id": "14",
+      "name": "fnv",
+      "version": "1.0.7"
+    },
+    {
+      "id": "15",
+      "name": "glob",
+      "version": "0.3.0"
+    },
+    {
+      "id": "16",
+      "name": "globset",
+      "version": "0.4.7"
+    },
+    {
+      "id": "17",
+      "name": "grep",
+      "version": "0.2.8"
+    },
+    {
+      "id": "18",
+      "name": "grep-cli",
+      "version": "0.1.6"
+    },
+    {
+      "id": "19",
+      "name": "grep-matcher",
+      "version": "0.1.5"
+    },
+    {
+      "id": "20",
+      "name": "grep-pcre2",
+      "version": "0.1.5"
+    },
+    {
+      "id": "21",
+      "name": "grep-printer",
+      "version": "0.1.6"
+    },
+    {
+      "id": "22",
+      "name": "grep-regex",
+      "version": "0.1.9"
+    },
+    {
+      "id": "23",
+      "name": "grep-searcher",
+      "version": "0.1.8"
+    },
+    {
+      "id": "24",
+      "name": "ignore",
+      "version": "0.4.18"
+    },
+    {
+      "id": "25",
+      "name": "itoa",
+      "version": "0.4.7"
+    },
+    {
+      "id": "26",
+      "name": "jobserver",
+      "version": "0.1.22"
+    },
+    {
+      "id": "27",
+      "name": "lazy_static",
+      "version": "1.4.0"
+    },
+    {
+      "id": "28",
+      "name": "libc",
+      "version": "0.2.97"
+    },
+    {
+      "id": "29",
+      "name": "libm",
+      "version": "0.1.4"
+    },
+    {
+      "id": "30",
+      "name": "log",
+      "version": "0.4.14"
+    },
+    {
+      "id": "31",
+      "name": "memchr",
+      "version": "2.4.0"
+    },
+    {
+      "id": "32",
+      "name": "memmap2",
+      "version": "0.3.0"
+    },
+    {
+      "id": "33",
+      "name": "num_cpus",
+      "version": "1.13.0"
+    },
+    {
+      "id": "34",
+      "name": "once_cell",
+      "version": "1.7.2"
+    },
+    {
+      "id": "35",
+      "name": "packed_simd_2",
+      "version": "0.3.5"
+    },
+    {
+      "id": "36",
+      "name": "pcre2",
+      "version": "0.2.3"
+    },
+    {
+      "id": "37",
+      "name": "pcre2-sys",
+      "version": "0.2.5"
+    },
+    {
+      "id": "38",
+      "name": "pkg-config",
+      "version": "0.3.19"
+    },
+    {
+      "id": "39",
+      "name": "proc-macro2",
+      "version": "1.0.27"
+    },
+    {
+      "id": "40",
+      "name": "quote",
+      "version": "1.0.9"
+    },
+    {
+      "id": "41",
+      "name": "regex",
+      "version": "1.5.4"
+    },
+    {
+      "id": "42",
+      "name": "regex-automata",
+      "version": "0.1.10"
+    },
+    {
+      "id": "43",
+      "name": "regex-syntax",
+      "version": "0.6.25"
+    },
+    {
+      "id": "44",
+      "name": "ripgrep",
+      "version": "13.0.0"
+    },
+    {
+      "id": "45",
+      "name": "ryu",
+      "version": "1.0.5"
+    },
+    {
+      "id": "46",
+      "name": "same-file",
+      "version": "1.0.6"
+    },
+    {
+      "id": "47",
+      "name": "serde",
+      "version": "1.0.126"
+    },
+    {
+      "id": "48",
+      "name": "serde_derive",
+      "version": "1.0.126"
+    },
+    {
+      "id": "49",
+      "name": "serde_json",
+      "version": "1.0.64"
+    },
+    {
+      "id": "50",
+      "name": "strsim",
+      "version": "0.8.0"
+    },
+    {
+      "id": "51",
+      "name": "syn",
+      "version": "1.0.73"
+    },
+    {
+      "id": "52",
+      "name": "termcolor",
+      "version": "1.1.2"
+    },
+    {
+      "id": "53",
+      "name": "textwrap",
+      "version": "0.11.0"
+    },
+    {
+      "id": "54",
+      "name": "thread_local",
+      "version": "1.1.3"
+    },
+    {
+      "id": "55",
+      "name": "unicode-width",
+      "version": "0.1.8"
+    },
+    {
+      "id": "56",
+      "name": "unicode-xid",
+      "version": "0.2.2"
+    },
+    {
+      "id": "57",
+      "name": "walkdir",
+      "version": "2.3.2"
+    }
+  ],
+  "workspace_members": [
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "44"
+  ],
+  "resolve": {
+    "nodes": [
+      {
+        "id": "0",
+        "dependencies": [
+          "31"
+        ]
+      },
+      {
+        "id": "1",
+        "dependencies": [
+          "28"
+        ]
+      },
+      {
+        "id": "10",
+        "dependencies": [
+          "11",
+          "8"
+        ]
+      },
+      {
+        "id": "11",
+        "dependencies": [
+          "27",
+          "8"
+        ]
+      },
+      {
+        "id": "12",
+        "dependencies": [
+          "35",
+          "8"
+        ]
+      },
+      {
+        "id": "13",
+        "dependencies": [
+          "12"
+        ]
+      },
+      {
+        "id": "14",
+        "dependencies": []
+      },
+      {
+        "id": "15",
+        "dependencies": []
+      },
+      {
+        "id": "16",
+        "dependencies": [
+          "0",
+          "14",
+          "15",
+          "27",
+          "30",
+          "4",
+          "41",
+          "47",
+          "49"
+        ]
+      },
+      {
+        "id": "17",
+        "dependencies": [
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "52",
+          "57"
+        ]
+      },
+      {
+        "id": "18",
+        "dependencies": [
+          "1",
+          "16",
+          "27",
+          "30",
+          "4",
+          "41",
+          "46",
+          "52"
+        ]
+      },
+      {
+        "id": "19",
+        "dependencies": [
+          "31",
+          "41"
+        ]
+      },
+      {
+        "id": "2",
+        "dependencies": []
+      },
+      {
+        "id": "20",
+        "dependencies": [
+          "19",
+          "36"
+        ]
+      },
+      {
+        "id": "21",
+        "dependencies": [
+          "19",
+          "2",
+          "22",
+          "23",
+          "4",
+          "47",
+          "49",
+          "52"
+        ]
+      },
+      {
+        "id": "22",
+        "dependencies": [
+          "0",
+          "19",
+          "30",
+          "4",
+          "41",
+          "43",
+          "54"
+        ]
+      },
+      {
+        "id": "23",
+        "dependencies": [
+          "12",
+          "13",
+          "19",
+          "22",
+          "30",
+          "32",
+          "4",
+          "41",
+          "5"
+        ]
+      },
+      {
+        "id": "24",
+        "dependencies": [
+          "10",
+          "11",
+          "16",
+          "27",
+          "30",
+          "31",
+          "41",
+          "46",
+          "54",
+          "57"
+        ]
+      },
+      {
+        "id": "25",
+        "dependencies": []
+      },
+      {
+        "id": "26",
+        "dependencies": [
+          "28"
+        ]
+      },
+      {
+        "id": "27",
+        "dependencies": []
+      },
+      {
+        "id": "28",
+        "dependencies": []
+      },
+      {
+        "id": "29",
+        "dependencies": []
+      },
+      {
+        "id": "3",
+        "dependencies": []
+      },
+      {
+        "id": "30",
+        "dependencies": [
+          "8"
+        ]
+      },
+      {
+        "id": "31",
+        "dependencies": []
+      },
+      {
+        "id": "32",
+        "dependencies": [
+          "28"
+        ]
+      },
+      {
+        "id": "33",
+        "dependencies": [
+          "28"
+        ]
+      },
+      {
+        "id": "34",
+        "dependencies": []
+      },
+      {
+        "id": "35",
+        "dependencies": [
+          "29",
+          "7"
+        ]
+      },
+      {
+        "id": "36",
+        "dependencies": [
+          "28",
+          "30",
+          "37",
+          "54"
+        ]
+      },
+      {
+        "id": "37",
+        "dependencies": [
+          "28",
+          "38",
+          "6"
+        ]
+      },
+      {
+        "id": "38",
+        "dependencies": []
+      },
+      {
+        "id": "39",
+        "dependencies": [
+          "56"
+        ]
+      },
+      {
+        "id": "4",
+        "dependencies": [
+          "27",
+          "31",
+          "42"
+        ]
+      },
+      {
+        "id": "40",
+        "dependencies": [
+          "39"
+        ]
+      },
+      {
+        "id": "41",
+        "dependencies": [
+          "0",
+          "31",
+          "43"
+        ]
+      },
+      {
+        "id": "42",
+        "dependencies": []
+      },
+      {
+        "id": "43",
+        "dependencies": []
+      },
+      {
+        "id": "44",
+        "dependencies": [
+          "17",
+          "24",
+          "27",
+          "30",
+          "33",
+          "4",
+          "41",
+          "47",
+          "48",
+          "49",
+          "52",
+          "57",
+          "9"
+        ]
+      },
+      {
+        "id": "45",
+        "dependencies": []
+      },
+      {
+        "id": "46",
+        "dependencies": []
+      },
+      {
+        "id": "47",
+        "dependencies": [
+          "48"
+        ]
+      },
+      {
+        "id": "48",
+        "dependencies": [
+          "39",
+          "40",
+          "51"
+        ]
+      },
+      {
+        "id": "49",
+        "dependencies": [
+          "25",
+          "45",
+          "47"
+        ]
+      },
+      {
+        "id": "5",
+        "dependencies": []
+      },
+      {
+        "id": "50",
+        "dependencies": []
+      },
+      {
+        "id": "51",
+        "dependencies": [
+          "39",
+          "40",
+          "56"
+        ]
+      },
+      {
+        "id": "52",
+        "dependencies": []
+      },
+      {
+        "id": "53",
+        "dependencies": [
+          "55"
+        ]
+      },
+      {
+        "id": "54",
+        "dependencies": [
+          "34"
+        ]
+      },
+      {
+        "id": "55",
+        "dependencies": []
+      },
+      {
+        "id": "56",
+        "dependencies": []
+      },
+      {
+        "id": "57",
+        "dependencies": [
+          "46"
+        ]
+      },
+      {
+        "id": "6",
+        "dependencies": [
+          "26"
+        ]
+      },
+      {
+        "id": "7",
+        "dependencies": []
+      },
+      {
+        "id": "8",
+        "dependencies": []
+      },
+      {
+        "id": "9",
+        "dependencies": [
+          "3",
+          "50",
+          "53",
+          "55"
+        ]
+      }
+    ]
+  }
+}
