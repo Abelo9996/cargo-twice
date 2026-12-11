@@ -5,7 +5,7 @@ use std::{
     process::ExitCode,
 };
 
-const USAGE: &str = "cargo twice BEFORE.json AFTER.json [--html REPORT.html] [--check] [--check-growth]\ncargo twice --demo | --ripgrep [--html REPORT.html] [--check] [--check-growth]\n--check exits 1 for newly duplicated crates.\n--check-growth exits 1 when an already duplicated crate gains versions.\nPass both flags to check both cases. Replacing a version at the same count passes both.\nUse - for either snapshot to read cargo metadata from standard input.";
+const USAGE: &str = "cargo twice BEFORE.json AFTER.json [--html REPORT.html] [--check] [--check-growth]\ncargo twice --demo | --ripgrep [--html REPORT.html] [--check] [--check-growth]\n--check exits 1 for newly duplicated crates.\n--check-growth exits 1 when an already duplicated crate gains versions.\nPass both flags to check both cases. Replacing a version at the same count passes both.\nUse - for either snapshot to read cargo metadata from standard input. Use -- before paths starting with a dash.";
 // Replace the directory entry so writing a report cannot truncate a hard-linked input.
 fn write_report(path: &Path, html: &str) -> std::io::Result<()> {
     let parent = path.parent().unwrap_or_else(|| Path::new("."));
@@ -62,7 +62,11 @@ fn run() -> Result<u8, String> {
     if matches!(args.first().map(String::as_str), Some("twice" | "twins")) {
         args.remove(0);
     }
-    if args.iter().any(|a| a == "--help" || a == "-h") {
+    if args
+        .iter()
+        .take_while(|arg| arg.as_str() != "--")
+        .any(|arg| arg == "--help" || arg == "-h")
+    {
         println!("{USAGE}");
         return Ok(0);
     }
@@ -88,6 +92,10 @@ fn run() -> Result<u8, String> {
                         .filter(|path| !path.starts_with('-'))
                         .ok_or("--html needs an output path")?,
                 );
+            }
+            "--" => {
+                paths.extend(iter);
+                break;
             }
             flag if flag != "-" && flag.starts_with('-') => {
                 return Err(format!("unknown option {flag}\n{USAGE}"))
