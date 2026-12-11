@@ -42,3 +42,42 @@ fn html_treats_names_as_text() {
     assert!(output.contains("&lt;widget&gt;"));
     assert!(!output.contains("<widget>"));
 }
+
+#[test]
+fn stdin_works_on_either_side_and_preserves_gate_status() {
+    use std::io::Write;
+    use std::path::Path;
+    use std::process::{Command, Stdio};
+
+    let binary = env!("CARGO_BIN_EXE_cargo-twice");
+    let base = Path::new(env!("CARGO_MANIFEST_DIR")).join("examples/before.json");
+    for stream_before in [false, true] {
+        let mut cmd = Command::new(binary);
+        if stream_before {
+            cmd.arg("-").arg(&base);
+        } else {
+            cmd.arg(&base).arg("-");
+        }
+        let mut child = cmd
+            .arg("--check")
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .unwrap();
+        child.stdin.take().unwrap().write_all(AFTER).unwrap();
+        let result = child.wait_with_output().unwrap();
+        let (status, expected) = if stream_before {
+            (0, compare(AFTER, BEFORE).unwrap())
+        } else {
+            (1, compare(BEFORE, AFTER).unwrap())
+        };
+        assert_eq!(result.status.code(), Some(status));
+        assert_eq!(result.stdout, text(&expected).as_bytes());
+    }
+
+    let result = Command::new(binary).args(["-", "-"]).output().unwrap();
+    assert_eq!(result.status.code(), Some(2));
+    assert!(String::from_utf8(result.stderr)
+        .unwrap()
+        .contains("only one"));
+}
